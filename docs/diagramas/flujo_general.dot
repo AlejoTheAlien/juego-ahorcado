@@ -1,0 +1,36 @@
+digraph G {
+  rankdir=TB; dpi=150; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=10];
+  inicio [label="Inicio", shape=oval, fillcolor="#C8E6C9"];
+  elegir [label="Elegir palabra secreta\n(capa de datos)", shape=box];
+  init [label="Intentos = 6\nLetras usadas = vacío", shape=box];
+  mostrar [label="Mostrar palabra oculta\ne intentos restantes", shape=parallelogram];
+  pedir [label="Pedir una letra al jugador", shape=parallelogram];
+  valida [label="¿Es una sola letra\nválida?", shape=diamond, fillcolor="#FFF9C4"];
+  rep [label="¿Letra ya usada?", shape=diamond, fillcolor="#FFF9C4"];
+  esta [label="¿La letra está en\nla palabra?", shape=diamond, fillcolor="#FFF9C4"];
+  msgrep [label="Mensaje: letra repetida\n(no resta intento)", shape=parallelogram];
+  acierto [label="Registrar letra\n(acierto)", shape=box];
+  fallo [label="Registrar letra\nIntentos = Intentos - 1", shape=box];
+  gano [label="¿Adivinó toda\nla palabra?", shape=diamond, fillcolor="#FFF9C4"];
+  perdio [label="¿Intentos = 0?", shape=diamond, fillcolor="#FFF9C4"];
+  winmsg [label="Mostrar: ¡Ganaste!", shape=parallelogram];
+  losemsg [label="Mostrar: Perdiste\ny revelar la palabra", shape=parallelogram];
+  fin [label="Fin", shape=oval, fillcolor="#FFCDD2"];
+  inicio -> elegir -> init -> mostrar -> pedir -> valida;
+  valida -> pedir [label="No"];
+  valida -> rep [label="Sí"];
+  rep -> msgrep [label="Sí"];
+  msgrep -> mostrar;
+  rep -> esta [label="No"];
+  esta -> acierto [label="Sí"];
+  esta -> fallo [label="No"];
+  acierto -> gano;
+  fallo -> perdio;
+  gano -> winmsg [label="Sí"];
+  gano -> mostrar [label="No"];
+  perdio -> losemsg [label="Sí"];
+  perdio -> mostrar [label="No"];
+  winmsg -> fin; losemsg -> fin;
+}

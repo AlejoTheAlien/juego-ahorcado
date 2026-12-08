@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=TB; dpi=150; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=10];
+  inicio [label="Inicio: probar_letra(letra)", shape=oval, fillcolor="#C8E6C9"];
+  low [label="Convertir letra a minúscula", shape=box];
+  rep [label="¿letra en letras_usadas?", shape=diamond, fillcolor="#FFF9C4"];
+  r1 [label="Retornar \"repetida\"\n(no cambia intentos)", shape=box, fillcolor="#FFE0B2"];
+  add [label="Agregar letra a letras_usadas", shape=box];
+  esta [label="¿letra en palabra?", shape=diamond, fillcolor="#FFF9C4"];
+  r2 [label="Retornar \"acierto\"", shape=box, fillcolor="#C8E6C9"];
+  rest [label="intentos = intentos - 1", shape=box];
+  r3 [label="Retornar \"fallo\"", shape=box, fillcolor="#FFCDD2"];
+  fin [label="Fin", shape=oval, fillcolor="#FFCDD2"];
+  inicio -> low -> rep;
+  rep -> r1 [label="Sí"];
+  rep -> add [label="No"];
+  add -> esta;
+  esta -> r2 [label="Sí"];
+  esta -> rest [label="No"];
+  rest -> r3;
+  r1 -> fin; r2 -> fin; r3 -> fin;
+}
